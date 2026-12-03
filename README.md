@@ -140,6 +140,6 @@ Schenkungen als Unterstützung für den Autor werden hier akzeptiert:
 
 Diese Library ist ein privates, unabhängiges Projekt. Es besteht keine Verbindung zur Bosch Sicherheitssysteme GmbH, zur Bosch Security Systems B.V., zu Bosch Building Technologies oder zur Robert Bosch GmbH. Die Library wird von diesen Unternehmen weder unterstützt noch geprüft oder freigegeben.
 
-Die Kenntnisse über die REST-API stammen aus der REST-API-Dokumentation, die Bosch seinen MAP5000-Partnern zur Verfügung stellt. Diese Dokumente sind nicht Bestandteil der Library.
+Die Kenntnisse über die REST-API stammen aus der REST-API-Dokumentation, die Bosch im [MAP-Partnerbereich](https://www.boschbuildingtechnologies.com/lifesafetysystems/en/extranet/map-partners/) seiner Website bereitstellt. Diese Dokumente sind nicht Bestandteil der Library.
 
 Bosch ist eine eingetragene Marke der Robert Bosch GmbH; MAP5000 ist eine Marke bzw. Produktbezeichnung ihres jeweiligen Inhabers. Sie werden hier nur verwendet, um die kompatiblen Geräte zu bezeichnen.
