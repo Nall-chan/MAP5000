@@ -12,7 +12,7 @@ require_once dirname(__DIR__) . '/libs/MAP5000Tile.php';
  * Schaltbereitschaft sowie die Vorfälle (Alarme, Störungen) des Bereichs. Eigene Kachel für die Kachel-Visualisierung.
  *
  * @package       MAP5000
- * @author        Michael Tröger <micha@nall-chan.net>
+ * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
  * @version       2.0

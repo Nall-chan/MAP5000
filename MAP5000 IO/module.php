@@ -16,7 +16,7 @@ eval('declare(strict_types=1);namespace MAP5000IO {?>' . file_get_contents(dirna
  * die REST-API-Dokumentation verlangt; nur der Long Poll läuft parallel dazu.
  *
  * @package       MAP5000
- * @author        Michael Tröger <micha@nall-chan.net>
+ * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
  * @version       2.0

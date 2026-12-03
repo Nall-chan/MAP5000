@@ -12,7 +12,7 @@ declare(strict_types=1);
  * dem Nachladen (`TileReload`), damit `translateHTML` der Visu nicht die Daten übersetzt.
  *
  * @package       MAP5000
- * @author        Michael Tröger <micha@nall-chan.net>
+ * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
  * @version       2.0
