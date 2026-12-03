@@ -1,0 +1,16 @@
+{
+    "id": "{C698BDEA-3087-4FC4-988F-ED5D0C1114BA}",
+    "name": "MAP5000 Internal Program",
+    "type": 3,
+    "vendor": "Bosch",
+    "aliases": [],
+    "parentRequirements": [
+        "{1150236A-FEB0-4AFD-BDDF-16FE4654F1A9}"
+    ],
+    "childRequirements": [],
+    "implemented": [
+        "{0D5310E8-B920-46AC-991B-EE4A57339FD0}"
+    ],
+    "prefix": "MAP5000",
+    "url": "https://github.com/Nall-chan/IPSOII"
+}

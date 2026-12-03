@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="stubs/autoload.php"
+         colors="true">
+    <testsuites>
+        <testsuite name="MAP5000">
+            <directory>.</directory>
+            <exclude>stubs</exclude>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">../libs</directory>
+            <directory suffix="module.php">..</directory>
+        </include>
+        <exclude>
+            <directory>../libs/helper</directory>
+            <directory>../tests</directory>
+        </exclude>
+    </source>
+    <php>
+        <const name="PHPUNIT_TESTSUITE" value="true"/>
+    </php>
+</phpunit>

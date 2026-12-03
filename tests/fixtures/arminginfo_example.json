@@ -1,0 +1,26 @@
+{
+    "armed": false,
+    "readyToArm": false,
+    "readyToForceArm": false,
+    "readyToDisarm": false,
+    "whyNotReadyToArm": {
+        "bypassableFaultedDevices": ["/1.1.point.1.1", "/1.1.point.2.2"]
+    },
+    "whyNotReadyToForceArm": {
+        "nonBypassableFaultedDevices": ["/1.1.point.2.3", "/1.1.point.2.4"],
+        "tooManyFaultedDevices": [],
+        "tooManyBypassedDevices": false,
+        "devicesBypassedTooManyTimes": ["/1.1.point.4.4"],
+        "systemWideDevicesFaulted": ["/1.1.point.4.5"],
+        "relatedAreasNotReadyToArm": ["/1.1.area.2.2"],
+        "relatedAreasMustBeArmedFirst": ["/1.1.area.2.3"],
+        "pendingIncidentsInArea": true,
+        "areaInWalktest": true
+    },
+    "whyNotReadyToDisarm": {
+        "relatedAreasNotReadyToDisarm": ["/1.1.area.2.6", "/1.1.area.2.7"],
+        "relatedAreasMustBeDisarmedFirst": ["/1.1.area.2.5"],
+        "virtualOutputsOffPreventsDisarming": ["/1.1.Output.10.1"],
+        "activeBlockingTimePreventsDisarming": false
+    }
+}

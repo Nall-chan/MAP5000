@@ -1,0 +1,18 @@
+{
+    "@type": ["IN.inc.1"],
+    "@self": "/inc/1.1.Area.2.4/234",
+    "incType": "Alarm.Intrusion.General",
+    "time": "2014-07-20T16:11:42+02:00",
+    "handlingState": {
+        "state": "NONE",
+        "user": "",
+        "interface": ""
+    },
+    "handlingRequired": true,
+    "triggeredBy": "/1.1.Point.5.23",
+    "relatesTo": [
+        "/1.1.Area.2.4"
+    ],
+    "silenced": false,
+    "counter": 1
+}

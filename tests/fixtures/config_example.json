@@ -1,0 +1,40 @@
+{
+    "@type": ["IN.config.1"],
+    "@self": "/config",
+    "areaConfiguration": [
+        {
+            "name": "[Control Panel Area]",
+            "siid": "1.1.ControlPanelArea.1.1",
+            "disarmIfAllDisarmed": "NOCONSTRAINT",
+            "autoDisarmed": false,
+            "parentAreaType": "NOTAPARENT",
+            "childAreaOptions": "NONE",
+            "containedAreaList": [],
+            "deviceList": ["1.1.Module.21001.001"]
+        },
+        {
+            "name": "GAA & Technikraum",
+            "siid": "1.1.Area.2.3",
+            "disarmIfAllDisarmed": "NOCONSTRAINT",
+            "autoDisarmed": false,
+            "parentAreaType": "NOTAPARENT",
+            "childAreaOptions": "NONE",
+            "containedAreaList": [],
+            "deviceList": ["1.1.Point.21001.9", "1.1.Output.21001.1"]
+        }
+    ],
+    "internalProgramsConfiguration": [
+        {
+            "name": "Internal program 01",
+            "siid": "internalprogram/1",
+            "deviceList": ["1.1.Point.21001.9"]
+        }
+    ],
+    "deviceConfiguration": [
+        {"name": "Onboard I/O", "type": "POINT.ONBOARD", "partOfWalktest": true, "bypassable": true, "parentSiid": "", "siid": "1.1.Module.21001.001"},
+        {"name": "[Melder 1]", "type": "POINT.PIR", "partOfWalktest": true, "bypassable": true, "parentSiid": "1.1.Module.21001.001", "siid": "1.1.Point.21001.9"},
+        {"name": "[Ausgang A 1]", "type": "OUTPUT.CONTROL", "partOfWalktest": false, "bypassable": false, "parentSiid": "1.1.Module.21001.001", "siid": "1.1.Output.21001.1"},
+        {"name": "Netzteil 1", "type": "POWERSUPPLY", "partOfWalktest": false, "bypassable": false, "parentSiid": "", "siid": "1.1.PowerSupply.1.1"},
+        {"name": "Managementsystem", "type": "SUPERV.OII", "partOfWalktest": false, "bypassable": false, "parentSiid": "", "siid": "1.1.Superv.1.1"}
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "evts": [
+        {
+            "id": "28116BBA0939453786302D46F56ACED5.6",
+            "time": "2017-08-09T22:19:35.161+02:00",
+            "type": "CHANGED",
+            "props": [
+                "chimeModeActive"
+            ],
+            "evt": {
+                "@type": [
+                    "IN.area.1"
+                ],
+                "@self": "/1.1.Area.2.3",
+                "armed": false,
+                "transitionalState": "",
+                "oiiArmable": true,
+                "readyToArm": false,
+                "readyToDisarm": false,
+                "numberOfBypassedDevices": 0,
+                "walktest": "",
+                "motionDetectorTestActive": false,
+                "chimeModeActive": true,
+                "incs": []
+            }
+        }
+    ]
+}

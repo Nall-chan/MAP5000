@@ -1,0 +1,16 @@
+{
+    "id": "{5A0F5407-F219-47E1-A481-0843626122F3}",
+    "name": "MAP5000 Area",
+    "type": 3,
+    "vendor": "Bosch",
+    "aliases": [],
+    "parentRequirements": [
+        "{1150236A-FEB0-4AFD-BDDF-16FE4654F1A9}"
+    ],
+    "childRequirements": [],
+    "implemented": [
+        "{0D5310E8-B920-46AC-991B-EE4A57339FD0}"
+    ],
+    "prefix": "MAP5000",
+    "url": "https://github.com/Nall-chan/IPSOII"
+}

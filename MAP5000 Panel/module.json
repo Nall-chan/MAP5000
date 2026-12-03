@@ -1,0 +1,16 @@
+{
+    "id": "{E9A40199-1E68-4C50-80E4-F85FB9F28C7C}",
+    "name": "MAP5000 Panel",
+    "type": 3,
+    "vendor": "Bosch",
+    "aliases": [],
+    "parentRequirements": [
+        "{1150236A-FEB0-4AFD-BDDF-16FE4654F1A9}"
+    ],
+    "childRequirements": [],
+    "implemented": [
+        "{0D5310E8-B920-46AC-991B-EE4A57339FD0}"
+    ],
+    "prefix": "MAP5000",
+    "url": "https://github.com/Nall-chan/IPSOII"
+}

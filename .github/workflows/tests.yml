@@ -1,0 +1,18 @@
+name: Run Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.5
+      - name: Checkout module
+        uses: actions/checkout@master
+        with:
+          submodules: true
+      - name: Run tests
+        uses: nall-chan/action-tests@master
