@@ -1,6 +1,6 @@
 [![SDK](https://img.shields.io/badge/Symcon-PHPModul-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
-[![Module Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNall-chan%2FIPSOII%2Frefs%2Fheads%2Fmaster%2Flibrary.json&query=%24.version&label=Modul%20Version&color=blue)](https://github.com/Nall-chan/IPSOII)
-[![Symcon Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNall-chan%2FIPSOII%2Frefs%2Fheads%2Fmaster%2Flibrary.json&query=%24.compatibility.version&suffix=%3E&label=Symcon%20Version&color=green)](https://www.symcon.de/de/service/dokumentation/installation/migrationen/)  
+[![Module Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNall-chan%2FMAP5000%2Frefs%2Fheads%2Fmaster%2Flibrary.json&query=%24.version&label=Modul%20Version&color=blue)](https://community.symcon.de/t/modul-rest-api-fuer-modular-alarm-plattform-5000-map-5000/145109)
+[![Symcon Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNall-chan%2FMAP5000%2Frefs%2Fheads%2Fmaster%2Flibrary.json&query=%24.compatibility.version&suffix=%3E&label=Symcon%20Version&color=green)](https://www.symcon.de/de/service/dokumentation/installation/migrationen/)  
 [![License](https://img.shields.io/badge/License-Custom--NC--SA-green.svg)](#6-lizenz)
 [![PayPal.Me](https://img.shields.io/badge/PayPal-Me-lightblue.svg)](#3-spenden)
 [![Wunschliste](https://img.shields.io/badge/Wunschliste-Amazon-ff69fb.svg)](#3-spenden)  
@@ -15,6 +15,7 @@ Anbindung der Bosch Einbruchmeldezentrale MAP5000 (Modular Alarm Platform 5000) 
 - [Vorbemerkungen](#vorbemerkungen)
   - [Zur Library](#zur-library)
   - [Zur Integration der Zentrale](#zur-integration-der-zentrale)
+  - [Hilfe und Fehlerberichte](#hilfe-und-fehlerberichte)
 - [2. Voraussetzungen](#2-voraussetzungen)
 - [3. Software-Installation](#3-software-installation)
 - [4. Enthaltene Module](#4-enthaltene-module)
@@ -53,6 +54,20 @@ Anbindung der Bosch Einbruchmeldezentrale MAP5000 (Modular Alarm Platform 5000) 
 
 > [!IMPORTANT]
 > Mehrere Fehlanmeldungen sperren den REST-API-Benutzer vorübergehend (User Passcode Tamper) und lösen einen Vorfall an der Zentrale aus. Zugangsdaten daher vor dem Aktivieren der IO-Instanz prüfen.
+
+### Hilfe und Fehlerberichte
+
+Fragen und Fehler bitte im Forum melden: [Modul: REST-API für Modular Alarm Plattform 5000 (MAP 5000)](https://community.symcon.de/t/modul-rest-api-fuer-modular-alarm-plattform-5000-map-5000/145109).
+Damit ein Fehler nachvollziehbar ist, werden folgende Angaben benötigt:
+
+1. **Versionen**: Symcon-Version und Plattform, Version der Library (Modulverwaltung bzw. `library.json`), Firmware der Zentrale (Variable `Firmware-Version` der Zentrale-Instanz oder RPS) und ob die Zentrale eine MAP5000 oder MAP5000-S ist.
+2. **Was wurde getan, was passierte, was wurde erwartet**: z. B. „Scharf geschaltet über die Kachel, Meldung X, Bereich blieb unscharf“. Bei Kommandos auch die Meldung, die der Aufrufer bekommt (Formular, Skript, Kachel).
+3. **Status der Instanzen**: Status der IO-Instanz (z. B. 102, 202, 203) und der betroffenen Instanz, sowie die Zusammenfassung des Konfigurators (Zeilenfarbe der betroffenen Geräte).
+4. **Debug-Ausgabe**: In der Konsole bei der IO-Instanz und bei der betroffenen Instanz (Bereich, Gerät) „Debug“ öffnen, den Fehler nachstellen und die Ausgabe als Datei speichern. Die IO-Ausgabe enthält jede Anfrage an die Zentrale (`Request`), die Antwort (`Response`) mit HTTP-Code und die empfangenen Ereignisse (`Events`); Zugangsdaten erscheinen darin nicht. Bei Verbindungsproblemen zusätzlich die Zeilen `Connect` und `Subscribe`.
+5. **Meldungen**: Einträge im Symcon-Meldungsfenster (Log) zum Zeitpunkt des Fehlers, gefiltert auf die Instanz.
+6. **Konfiguration der Zentrale**, soweit relevant: Ist die REST-API aktiv, läuft sie im Monitoring Mode (nur Lesen), hat der REST-API-Benutzer maximale Rechte, ist „Zwangsweise Schärfung“ im Bereich erlaubt, ist das Gerät in RPS „abschaltbar“?
+
+Seriennummer, IP-Adressen und Benutzernamen dürfen im Beitrag unkenntlich gemacht werden; das Debug enthält die SIIDs der Geräte (z. B. `1.1.Point.21001.9`), die werden für die Zuordnung gebraucht.
 
 ## 2. Voraussetzungen
 
