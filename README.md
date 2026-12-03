@@ -43,7 +43,7 @@ Anbindung der Bosch Einbruchmeldezentrale MAP5000 (Modular Alarm Platform 5000) 
 
 ### Zur Library
 
-- Umgesetzt ist die kostenfreie REST-API_basic der Zentrale (Firmware ab 1.4). Die lizenzpflichtige Benutzerverwaltung (REST-API_MUM), die Historie, Netzwerkeinstellungen und die Zeitsynchronisation sind nicht enthalten.
+- Die REST-API läuft lokal auf der Zentrale (HTTPS im eigenen Netz, keine Cloud). Bosch teilt sie in zwei Teile: REST-API_basic ist ohne Zusatzlizenz in der Zentrale enthalten (Firmware ab 1.4) und wird von dieser Library umgesetzt. Die Benutzerverwaltung der lizenzpflichtigen Erweiterung REST-API_MUM, die Historie, Netzwerkeinstellungen und die Zeitsynchronisation sind nicht enthalten.
 - Die Zentrale bestätigt Kommandos nur mit „angenommen“ und führt sie danach aus. Ob ein Kommando wirkte, zeigen erst die Statusvariablen, die die Zentrale per Ereignis nachliefert.
 - Die Zentrale verarbeitet nur eine Anfrage nach der anderen und verlangt mindestens eine Sekunde Abstand. Die Library hält das ein; viele gleichzeitige Befehle aus Skripten werden deshalb nacheinander gesendet.
 
@@ -77,7 +77,7 @@ Seriennummer, IP-Adressen und Benutzernamen dürfen im Beitrag unkenntlich gemac
 
 ## 3. Software-Installation
 
-Über den Module Store in Symcon die Library „MAP5000“ hinzufügen. Solange die Library noch nicht im Store ist, in der Modulverwaltung die Adresse `https://github.com/Nall-chan/MAP5000` eintragen; danach erscheint sie dort wie im Bild.
+Über den Module Store in Symcon die Library „MAP5000“ hinzufügen.
 
 ![Modulverwaltung](imgs/install.png)
 
