@@ -98,7 +98,13 @@ Der Status 4 „Störung“ wird gesetzt, wenn der Betriebszustand nicht OK ist 
 
 ### Kachel Visualisierung
 
+Melder:
+
 ![Kachel](imgs/tile_list.png)
+
+Ausgang:
+
+![Kachel Ausgang](imgs/tile_list_output.png)
 
 ### WebFront Visualisierung
 

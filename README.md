@@ -77,9 +77,9 @@ Seriennummer, IP-Adressen und Benutzernamen dürfen im Beitrag unkenntlich gemac
 
 ## 3. Software-Installation
 
-Über den Module Store in Symcon die Library „MAP5000“ hinzufügen.
+Über den Module Store in Symcon die Library „MAP5000“ hinzufügen. Solange die Library noch nicht im Store ist, in der Modulverwaltung die Adresse `https://github.com/Nall-chan/MAP5000` eintragen; danach erscheint sie dort wie im Bild.
 
-![Module Store](imgs/install.png)
+![Modulverwaltung](imgs/install.png)
 
 > [!TIP]
 > Die Einrichtung mit dem [MAP5000 Konfigurator](MAP5000%20Configurator/README.md) beginnen. Symcon legt dazu die IO-Instanz an, in der Host und Zugangsdaten eingetragen werden. Danach legt der Konfigurator Zentrale, Bereiche, Internprogramme und Geräte an.
