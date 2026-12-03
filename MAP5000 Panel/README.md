@@ -42,7 +42,7 @@ Zustand der Zentrale: Failsafe, Errichtermodus, Konfigurationsstand, Firmware, N
 
 ## 3. Software-Installation
 
-- Dieses Modul ist Bestandteil der [MAP5000-Library](../README.md#3-software-installation).
+Dieses Modul ist Bestandteil der [MAP5000 Library](../README.md#3-software-installation).
 
 ## 4. Einrichten der Instanzen in IP-Symcon
 
