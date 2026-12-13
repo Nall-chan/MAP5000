@@ -15,7 +15,7 @@ require_once dirname(__DIR__) . '/libs/MAP5000Tile.php';
  * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
- * @version       2.0
+ * @version       2.1
  *
  * @property array $Multi_Names Namen aus /config (SIID => ['name', 'type']) für Kachel und Gründe; wird nur in eigenen Threads vom IO geholt.
  * @property int $NamesRetry Verbleibende Versuche, die Gerätenamen nach dem Aktivwerden des IO nachzuladen.
@@ -322,8 +322,8 @@ class MAP5000Area extends MAP5000DeviceBase
         }
         // Alarm und Störung aus den Vorfällen (die Variablen gibt es nur mit DetailVariables)
         [$Alarm, $Trouble] = $this->IncidentFlags();
-        $Data['alarm'] = $this->TileFlag($Alarm, 'Alarm', 'No alarm', \MAP5000\Presentation::ColorRed, 'bell');
-        $Data['trouble'] = $this->TileFlag($Trouble, 'Trouble', 'No trouble', \MAP5000\Presentation::ColorOrange, 'triangle-exclamation');
+        $Data['alarm'] = $this->TileFlag(\MAP5000\Variables::Alarm, $Alarm, 'Alarm', 'No alarm', 'bell');
+        $Data['trouble'] = $this->TileFlag(\MAP5000\Variables::Trouble, $Trouble, 'Trouble', 'No trouble', 'triangle-exclamation');
         // Zwangsscharf: true/false laut letzter ARMINGINFO-Antwort, null = unbekannt (Schaltfläche gesperrt)
         $ReadyToForceArm = (int) $this->ReadyToForceArm;
         $Data['readyToForceArm'] = ($ReadyToForceArm == \MAP5000\ArmingInfoText::ForceArmUnknown) ? null : ($ReadyToForceArm == \MAP5000\ArmingInfoText::ForceArmYes);
@@ -338,12 +338,14 @@ class MAP5000Area extends MAP5000DeviceBase
             foreach ($Incidents as $Url => $Incident) {
                 $Device = \MAP5000\Incident::UrlToSIID($Incident[\MAP5000\Incident::TriggeredBy]);
                 $Time = \MAP5000\LogicalState::TimestampToUnix($Incident[\MAP5000\Incident::Time]);
+                $Type = \MAP5000\Incident::SplitType($Incident[\MAP5000\Incident::IncType]);
                 $Data['incidents'][] = [
                     'url'     => (string) $Url,
                     'text'    => $this->IncidentText($Incident),
                     'device'  => ($Device != '') ? \MAP5000\ArmingInfoText::ResolveName($Names, $Device, fn (string $Label): string => $this->Translate($Label)) : '',
                     'time'    => ($Time > 0) ? date('d.m. H:i', $Time) : '',
-                    'alarm'   => \MAP5000\Incident::SplitType($Incident[\MAP5000\Incident::IncType])[0] == \MAP5000\Incident::TypeAlarm,
+                    'alarm'   => $Type[0] == \MAP5000\Incident::TypeAlarm,
+                    'tamper'  => stripos($Type[2], 'Tamper') !== false,
                     'handled' => $Incident[\MAP5000\Incident::HandlingState] == 'HANDLED'
                 ];
             }
@@ -493,10 +495,13 @@ class MAP5000Area extends MAP5000DeviceBase
     }
 
     /**
-     * Beschreibung eines Wahrheitswerts für die Kachel im Format von TileVariable (ohne Variable).
+     * Beschreibung eines Wahrheitswerts für die Kachel im Format von TileVariable.
+     * Gibt es die Statusvariable (DetailVariables), gilt die Farbe ihrer Darstellung; sonst keine Farbe (-1),
+     * dann verwendet die Kachel die Zustandsfarbe (Fehlerfarbe der Visualisierung bzw. Ereignis).
      */
-    private function TileFlag(bool $Value, string $CaptionTrue, string $CaptionFalse, int $ColorTrue, string $Icon): array
+    private function TileFlag(string $Ident, bool $Value, string $CaptionTrue, string $CaptionFalse, string $Icon): array
     {
+        $Variable = $this->TileVariable($Ident);
         return [
             'id'     => 0,
             'ident'  => '',
@@ -504,7 +509,7 @@ class MAP5000Area extends MAP5000DeviceBase
             'value'  => $Value,
             'text'   => $this->Translate($Value ? $CaptionTrue : $CaptionFalse),
             'action' => false,
-            'color'  => $Value ? $ColorTrue : -1,
+            'color'  => (($Variable !== null) && ($Variable['value'] === $Value)) ? $Variable['color'] : -1,
             'icon'   => $Icon
         ];
     }

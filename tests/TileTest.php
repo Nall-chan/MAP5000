@@ -47,7 +47,7 @@ class TileTest extends TestCase
         $this->assertTrue($Data['armed']['action']);
         $this->assertFalse($Data['armed']['value']);
         $this->assertTrue($Data['alarm']['value']); // aus den Vorfällen, ohne Variable
-        $this->assertSame(\MAP5000\Presentation::ColorRed, $Data['alarm']['color']);
+        $this->assertSame(-1, $Data['alarm']['color']); // ohne Variable keine Farbe: Zustandsfarbe der Kachel
         $this->assertFalse($Data['trouble']['value']);
         $this->assertFalse(@IPS_GetObjectIDByIdent('Alarm', $Area));
         $this->assertNull($Data['testMode']); // Felder nicht geliefert, keine Variable
@@ -55,6 +55,7 @@ class TileTest extends TestCase
         $this->assertCount(1, $Data['incidents']);
         $this->assertSame('[Melder 1]', $Data['incidents'][0]['device']);
         $this->assertTrue($Data['incidents'][0]['alarm']);
+        $this->assertFalse($Data['incidents'][0]['tamper']);
         $this->assertFalse($Data['incidents'][0]['handled']);
         $this->assertStringContainsString($Intf->Translate('Intrusion'), $Data['incidents'][0]['text']);
 
@@ -78,6 +79,48 @@ class TileTest extends TestCase
         // Nachladen der Kachel ist eine gültige Aktion
         $Intf->RequestAction('TileReload', true);
         $this->assertTrue(true);
+    }
+
+    /**
+     * Mit Statusvariable (DetailVariables) geht die Farbe ihrer Darstellung vor.
+     */
+    public function testFlagColorFromPresentation(): void
+    {
+        $IO = IPS\InstanceManager::getInstanceInterface($this->IO);
+        $Area = IPS_CreateInstance(\MAP5000\GUID::Area);
+        IPS_SetConfiguration($Area, json_encode(['SIID' => '1.1.Area.2.4', 'DetailVariables' => true]));
+        IPS_ConnectInstance($Area, $this->IO);
+        IPS_ApplyChanges($Area);
+        $Distribute = new ReflectionMethod($IO, 'Distribute');
+        $Distribute->invoke($IO, 'STATE', ['@type' => ['IN.area.1'], '@self' => '/1.1.Area.2.4', 'armed' => false]);
+        $Incident = self::fixture('incident_intrusion.json');
+        $Incident['incType'] = 'Alarm.System.Tamper';
+        $Distribute->invoke($IO, 'CREATED', $Incident);
+        $Intf = IPS\InstanceManager::getInstanceInterface($Area);
+        $Data = (new ReflectionMethod($Intf, 'GetTileData'))->invoke($Intf);
+        $this->assertTrue($Data['alarm']['value']);
+        $this->assertSame(\MAP5000\Presentation::ColorRed, $Data['alarm']['color']);
+        $this->assertSame(-1, $Data['trouble']['color']);
+        $this->assertTrue($Data['incidents'][0]['tamper']);
+    }
+
+    /**
+     * Design-Regeln (kachel-design.md): feste Farben nur im :root, color-scheme nur an Eingabefeldern,
+     * Größenstufen nach dem Fenster.
+     */
+    public function testTileDesignRules(): void
+    {
+        $Css = (string) file_get_contents(__DIR__ . '/../libs/tile/tile.css');
+        $Css = (string) preg_replace('~/\*.*?\*/~s', '', $Css);
+        preg_match_all('/([^{}]+)\{([^{}]*color-scheme[^{}]*)\}/', $Css, $Matches);
+        $this->assertSame(['select, input'], array_map('trim', $Matches[1]));
+        $Rules = (string) preg_replace('/:root\s*\{[^}]*\}/', '', $Css);
+        // Schatten (#0004) sind keine Farbe des Designs
+        $this->assertDoesNotMatchRegularExpression('/#(?!0004\b)[0-9a-f]{3,8}\b|rgba?\(/i', $Rules);
+        $Js = (string) file_get_contents(__DIR__ . '/../libs/tile/tile.js');
+        $this->assertStringNotContainsString('colorScheme', $Js);
+        $this->assertStringContainsString('stage(window.innerWidth, window.innerHeight)', $Js);
+        $this->assertDoesNotMatchRegularExpression('/#[0-9a-f]{3,8}\\b/i', (string) file_get_contents(__DIR__ . '/../MAP5000 Area/tile.js'));
     }
 
     public function testTileTextsAreTranslated(): void

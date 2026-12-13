@@ -15,7 +15,7 @@ declare(strict_types=1);
  * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
- * @version       2.0
+ * @version       2.1
  */
 trait MAP5000Tile
 {

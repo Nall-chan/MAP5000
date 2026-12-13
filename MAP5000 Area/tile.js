@@ -5,14 +5,19 @@
   'use strict';
   const { T, esc } = MT;
 
-  // Zustand als große Anzeige in der Farbe der Darstellung
-  function stateBlock(d, cls) {
+  // Rolle (Zustandsfarbe) je logischem Zustand (AreaState), nur wenn die Darstellung der Variable keine Farbe liefert
+  const STATE_ROLE = { 0: 'ok', 1: 'warning', 2: 'info', 4: 'event', 5: 'event', 6: 'error' };
+  // Rolle eines Vorfalls: Alarm und Sabotage = Fehler, Störung = Ereignis
+  const incidentRole = i => i.alarm || i.tamper ? 'error' : 'event';
+
+  // Zustand als große Anzeige in der Farbe der Darstellung, ohne diese in der Zustandsfarbe
+  function stateBlock(d) {
     const s = d.state;
     if (!s) return '<div class="empty">' + esc(T('No data')) + '</div>';
     const color = MT.color(s.color);
-    return '<div class="kpi ' + (cls || '') + '"' + (color ? ' style="color:' + color + '"' : '') + '>' +
+    return '<div class="kpi state ' + (color ? '' : STATE_ROLE[s.value] || '') + '"' + (color ? ' style="color:' + color + '"' : '') + '>' +
       '<div class="big">' + (s.icon ? MT.icon(s.icon) : '') + '</div>' +
-      '<div class="sub" style="color:inherit;font-size:15px;font-weight:500">' + esc(MT.vtext(s)) + '</div></div>';
+      '<div class="sub">' + esc(MT.vtext(s)) + '</div></div>';
   }
 
   // Scharf / Zwangsscharf / Unscharf; deaktiviert, was die Zentrale gerade nicht ausführen würde.
@@ -45,7 +50,7 @@
     }
     head += '</div>';
     if (!list.length) return '<div class="group grow">' + head + '<div class="empty">' + esc(T('No incidents')) + '</div></div>';
-    const rows = list.map(i => '<li class="row' + (i.alarm ? ' new' : '') + '"><span class="ico ' + (i.alarm ? 'error' : 'accent') + '">' + MT.icon(i.alarm ? 'bell' : 'triangle-exclamation') + '</span>' +
+    const rows = list.map(i => '<li class="row' + (incidentRole(i) === 'error' ? ' new error' : '') + '"><span class="ico ' + incidentRole(i) + '">' + MT.icon(i.alarm ? 'bell' : 'triangle-exclamation') + '</span>' +
       '<span class="main"><span class="l1">' + esc(i.text) + '</span><span class="l2">' + esc(i.device) + (i.handled ? ' · ' + esc(T('handled')) : '') + '</span></span>' +
       '<span class="side">' + esc(i.time) + (i.url ? '<button class="tool icon" data-act="HandleIncident" data-value="' + MT.val(i.url) + '" title="' + esc(T('Handle')) + '">' + MT.icon('check') + '</button>' +
         '<button class="tool icon" data-act="SilenceIncident" data-value="' + MT.val(i.url) + '" title="' + esc(T('Silence')) + '">' + MT.icon('volume-xmark') + '</button>' : '') + '</span></li>').join('');
@@ -73,8 +78,9 @@
     return '<div class="group"><div class="ghead"><span>' + esc(T('Test modes')) + '</span></div><div class="switches">' + items.join('') + '</div></div>';
   }
 
+  // Alarm/Störung: aktiv in der Zustandsfarbe, sonst getönt neutral; eine Farbe der Darstellung geht vor (MT.badge)
   function badges(d) {
-    return '<div class="head" style="padding-right:0">' + MT.badge(d.alarm, d.alarm && d.alarm.value ? 'error' : 'off') + MT.badge(d.trouble, d.trouble && d.trouble.value ? 'accent' : 'off') +
+    return '<div class="head" style="padding-right:0">' + MT.badge(d.alarm, d.alarm && d.alarm.value ? 'error' : 'neutral tint') + MT.badge(d.trouble, d.trouble && d.trouble.value ? 'event' : 'neutral tint') +
       (d.bypassed && d.bypassed.value > 0 ? MT.badge(d.bypassed) : '') + '</div>';
   }
 

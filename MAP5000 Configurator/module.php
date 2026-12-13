@@ -13,7 +13,7 @@ eval('declare(strict_types=1);namespace MAP5000Configurator {?>' . file_get_cont
  * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
- * @version       2.0
+ * @version       2.1
  *
  * @method bool SendDebug(string $Message, mixed $Data, int $Format)
  */

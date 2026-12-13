@@ -119,6 +119,11 @@ Seriennummer, IP-Adressen und Benutzernamen dürfen im Beitrag unkenntlich gemac
 
 ### 2. Changelog
 
+__Version 2.1:__  
+
+- Kachel des Bereichs: Zustandsfarben nach Bedeutung. Alarm und Sabotage erscheinen in der Fehlerfarbe der Visualisierung, Störungen in Orange statt in der Akzentfarbe. Eine Farbe aus der Darstellung der Statusvariable hat Vorrang.
+- Kachel des Bereichs: Gesperrte Schaltflächen sind grau statt blass in der Akzentfarbe; in der kleinsten Kachel werden lange Zustandstexte nicht mehr abgeschnitten.
+
 __Version 2.0:__  
 
 - Erstes Release. Die interne Testversion 1.0 (Module „OII …“, Präfix `OII_`) wird nicht weitergeführt; vorhandene Testinstanzen über den Konfigurator neu anlegen.

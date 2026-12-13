@@ -15,7 +15,7 @@ require_once dirname(__DIR__) . '/libs/MAP5000DeviceBase.php';
  * @author        Michael Tröger <nall4chan@gmail.com>
  * @copyright     2026 Michael Tröger
  * @license       Custom NC-SA (siehe LICENSE)
- * @version       2.0
+ * @version       2.1
  *
  * @property string $DeviceKind Geräteart aus @type der Ressource (\MAP5000\Variables::KindOutput für Ausgänge), bestimmt die Beschriftung des Zustands.
  */
